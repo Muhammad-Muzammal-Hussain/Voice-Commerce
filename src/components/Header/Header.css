@@ -1,0 +1,27 @@
+.my-svgs-icons-header{
+    width: 2rem;
+    /* height: 1.5rem; */
+    color: white;
+    /* position: relative; */
+    z-index: 10;
+}
+.icons-header{
+    /* position: relative; */
+    /* z-index: 13; */
+    display: flex;
+
+}
+.header{
+    padding: 1.5rem ;
+    width: 95%;
+    position: sticky;
+    top: 0;
+    z-index: 9;
+}
+.mylogo{
+    position: relative;
+    color: white;
+    width: 4rem;
+    /* height: 2rem; */
+    z-index: 2;
+}

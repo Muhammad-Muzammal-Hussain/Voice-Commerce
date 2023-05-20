@@ -1,0 +1,87 @@
+.text-h1{
+    color: white;
+    font-size: 3rem;
+    z-index: 10;
+    font-weight: 800;
+    
+    position: relative;
+
+}
+.my-btn{
+    position: relative;
+    
+    padding: 0.45rem;
+    border-radius: 15px;
+    z-index: 10;
+    box-shadow: -2px -1px 27px -1px white;
+    left: auto;
+    right: auto;
+    margin: 0 auto;
+    width: 220px;
+    font-size: larger;
+}
+.my-bg::before{
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 65%) ;
+    background: linear-gradient( 0.2deg,  rgba(40, 173, 222,1) 4.8%, rgb(27, 76, 224) 85.5% );
+    content: "";
+    height: 100%;
+    z-index: -1;
+    position: absolute;
+    width: 100%;
+
+}
+.hero-text-p{
+    padding: 4rem;
+    text-align: center;
+}
+.img-p{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    position: relative;
+}
+ .video-img{
+    
+}
+
+.myvideos{
+    /* margin-left: 13rem; */
+}  
+/* .my-clip{
+    width: 1.5rem;
+    height: 1.5rem;
+}
+.my-play-icon{
+    top: 3rem;
+    left: 5.75rem;
+} */
+.videos-parent{
+    display: flex;
+    align-items: center;
+    /* justify-content: center; */
+    /* gap: 8rem; */
+}
+
+/* items section */
+.item-img{
+    width: 100%;
+    /* height: auto; */
+}
+.item-img-p{
+    /* width: 14rem; */
+    /* z-index: ; */
+}
+.item-btn1{
+    box-shadow: 0px 0px 2px 2px white;
+    margin: 0.75rem 0;
+    
+}
+.item-btn2{
+    box-shadow: 0px 0px 2px 2px white;
+    
+}
+.my-item{
+    /* line-height: 3rem; */
+    /* z-index: 10; */
+}
