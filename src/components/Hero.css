@@ -1,87 +1,275 @@
-.text-h1{
+/* Hero.css - Enhanced with modern animations and effects */
+
+.text-h1 {
     color: white;
     font-size: 3rem;
     z-index: 10;
     font-weight: 800;
-    
     position: relative;
-
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
 }
-.my-btn{
+
+/* Gradient Animation for Button */
+.my-btn {
     position: relative;
-    
-    padding: 0.45rem;
-    border-radius: 15px;
+    padding: 0.75rem 2rem;
+    border-radius: 30px;
     z-index: 10;
-    box-shadow: -2px -1px 27px -1px white;
+    box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.5);
     left: auto;
     right: auto;
     margin: 0 auto;
     width: 220px;
     font-size: larger;
+    font-weight: 600;
+    background: linear-gradient(45deg, #6675df, #76b852);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
 }
-.my-bg::before{
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 65%) ;
-    background: linear-gradient( 0.2deg,  rgba(40, 173, 222,1) 4.8%, rgb(27, 76, 224) 85.5% );
+
+.my-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.my-btn:hover::before {
+    left: 100%;
+}
+
+.my-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 30px -5px rgba(59, 130, 246, 0.6);
+}
+
+.my-btn:active {
+    transform: translateY(0);
+}
+
+/* Enhanced Background with Animation */
+.my-bg::before {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 65%);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     content: "";
     height: 100%;
     z-index: -1;
     position: absolute;
     width: 100%;
-
+    animation: gradientShift 10s ease infinite;
+    background-size: 200% 200%;
 }
-.hero-text-p{
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.hero-text-p {
     padding: 4rem;
     text-align: center;
+    animation: fadeInUp 1s ease;
 }
-.img-p{
+
+/* Image Container with Floating Animation */
+.img-p {
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 1;
     position: relative;
-}
- .video-img{
-    
+    animation: float 6s ease-in-out infinite;
 }
 
-.myvideos{
-    /* margin-left: 13rem; */
-}  
-/* .my-clip{
-    width: 1.5rem;
-    height: 1.5rem;
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
 }
-.my-play-icon{
-    top: 3rem;
-    left: 5.75rem;
-} */
-.videos-parent{
+
+/* Video Clip Container */
+.videos-parent {
     display: flex;
     align-items: center;
-    /* justify-content: center; */
-    /* gap: 8rem; */
+    gap: 1rem;
 }
 
-/* items section */
-.item-img{
+.video-clip {
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.video-clip:hover {
+    transform: scale(1.1);
+}
+
+.video-clip::after {
+    content: '▶';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 1.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.video-clip:hover::after {
+    opacity: 1;
+}
+
+/* Items Section with 3D Effect */
+.item-img {
     width: 100%;
-    /* height: auto; */
+    transition: transform 0.5s ease;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
 }
-.item-img-p{
-    /* width: 14rem; */
-    /* z-index: ; */
+
+.item-img:hover {
+    transform: rotate(5deg) scale(1.05);
 }
-.item-btn1{
-    box-shadow: 0px 0px 2px 2px white;
+
+.item-img-p {
+    position: relative;
+}
+
+.item-img-p::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.item-img-p:hover::before {
+    opacity: 1;
+}
+
+/* Button Styles */
+.item-btn1 {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     margin: 0.75rem 0;
-    
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
 }
-.item-btn2{
-    box-shadow: 0px 0px 2px 2px white;
-    
+
+.item-btn1::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
 }
-.my-item{
-    /* line-height: 3rem; */
-    /* z-index: 10; */
+
+.item-btn1:hover::before {
+    left: 100%;
+}
+
+.item-btn1:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.item-btn2 {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.item-btn2:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(45deg, #6675df, #76b852);
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .text-h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-text-p {
+        padding: 2rem;
+    }
+    
+    .videos-parent {
+        flex-direction: column;
+    }
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+    position: relative;
+    opacity: 0;
+    transition: all 1s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+}
+
+.reveal.fade-bottom {
+    transform: translateY(50px);
+}
+
+.reveal.fade-bottom.active {
+    transform: translateY(0);
+}
+
+/* Particle Effect */
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    animation: particleAnimation 20s infinite linear;
+}
+
+@keyframes particleAnimation {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-1000px) rotate(720deg);
+        opacity: 0;
+    }
 }

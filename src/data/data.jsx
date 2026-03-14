@@ -377,3 +377,4 @@ const footerAPI = {
 
 
 export { heroapi, footerAPI, story, sneaker, highlight, toprateslaes, popularsales };
+

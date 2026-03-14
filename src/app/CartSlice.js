@@ -86,6 +86,4 @@ export const selectMycartState=(state)=> state.cart.cartState;
 export const setCartItems=(state)=> state.cart.cartItems;
 export const selectTotalAmount=(state)=>state.cart.cartTotalAmount
 export const selectTotalQuantity=(state)=>state.cart.totalCartQUantity
-   
-
 export default CartSlice.reducer

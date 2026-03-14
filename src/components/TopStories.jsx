@@ -1,90 +1,93 @@
 import React from 'react'
-import '@splidejs/splide/css';
-import { Splide, SplideSlide } from '@splidejs/react-splide';
-import { HashtagIcon, HeartIcon } from "@heroicons/react/24/solid";
-import { ClockIcon } from "@heroicons/react/24/outline";
-import { truncate } from "lodash";
+import '@splidejs/splide/css'
+import { Splide, SplideSlide } from '@splidejs/react-splide'
+import { HashtagIcon, HeartIcon } from "@heroicons/react/24/solid"
+import { ClockIcon } from "@heroicons/react/24/outline"
+import { truncate } from "lodash"
 
+export default function TopStories({ story: { title, news } }) {
+  const splideOptions = {
+    perPage: 4,
+    perMove: 1,
+    type: 'loop',
+    rewind: true,
+    keyboard: 'global',
+    gap: '1.5rem',
+    pagination: false,
+    padding: { left: '2rem', right: '2rem' },
+    breakpoints: {
+      1200: { perPage: 3 },
+      991: { perPage: 2.3 },
+      768: { perPage: 2, gap: '1rem' },
+      500: { perPage: 1.3, gap: '0.8rem' },
+      425: { perPage: 1, padding: { left: '1rem', right: '1rem' } }
+    },
+    autoplay: true,
+    interval: 5000,
+    pauseOnHover: true,
+  }
 
-export default function TopStories({story:{title,
-    news}}) {
-      const splideOptions={
-        perPage:4,
-        perMove:1,
-        type: 'loop',
-        rewind: true,
-        keyboard: 'global',
-        gap: '1rem',
-        pagination: false,
-        padding:"2rem",
-        breakpoints:{
-          1200:{perPage:3},
-          991:{perPage:2.3},
-          768:{perPage:2},
-          500:{perPage:1.3},
-          425:{perPage:1}
-        }
-      }
   return (
-    <>
-      <div className='p-10 pb-10'>
-        <h1>{title}</h1>
-        <div className='rounded-lg'>
-        <Splide options={splideOptions} >
-        {
-          news.map((newsItem, index)=>{
-           return(
-            <SplideSlide key={index} className='shadow-md grid pb-4 rounded-br-lg rounded-bl-lg'>
-              <div className='grid gap-4 items-center rounded-lg shadow-slate-200 '>
-              <div className='overflow-hidden  items-center justify-center '>
-
-                <img src={newsItem.img} alt="img" 
-                className='w-full h-auto object-cover rounded-tl-lg shadow-md shadow-slate-200 rounded-tr-lg'
-                 />
-              </div>
-              <div className='p-3'>
-
-              <div className='flex items-center gap-0.5 text-xs pb-4'>
-              <HeartIcon className='w-6 text-red-500'/>
-              <p className='
-              font-bold'>{newsItem.like}</p>
-                <div className="flex items-center gap-0.5">
-                  
-              <ClockIcon
-                className='w-10'
-              />
-              <div className='flex w-full gap-1'>
-
-              <p className='font-bold'>{newsItem.time}</p>
+    <section className='py-16 bg-gray-50' aria-label="Top stories section">
+      <div className='container mx-auto px-4'>
+        <h2 className='text-4xl font-bold text-center mb-12'>{title}</h2>
+        
+        <Splide options={splideOptions} aria-label="Top stories carousel">
+          {news.map((newsItem, index) => (
+            <SplideSlide key={index}>
+              <article className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
+                {/* Image Container */}
+                <div className='overflow-hidden h-48'>
+                  <img
+                    src={newsItem.img}
+                    alt={newsItem.title}
+                    className='w-full h-full object-cover hover:scale-110 transition-transform duration-700'
+                    loading="lazy"
+                  />
                 </div>
-              <div className="flex items-center gap-0.5  ">
 
-              <HashtagIcon className='icon-style text-blue-600'/>
-              <p className='font-bold text-blue-600'>
-              {newsItem.by}
-              </p>
-              </div>
-              </div>
-              </div>
-              <div className="grid items-center justify-items-start ">
-                    <h1 className="text-base font-semibold lg:text-sm">{newsItem.title}</h1>
-                    <p className="text-sm text-justify lg:text-xs">{truncate(newsItem.text, {length: 175})}</p>
+                {/* Content Container */}
+                <div className='p-6 flex-1 flex flex-col'>
+                  {/* Meta Information */}
+                  <div className='flex items-center gap-4 text-sm mb-4 flex-wrap'>
+                    <div className='flex items-center gap-1'>
+                      <HeartIcon className='w-5 text-red-500' />
+                      <span className='font-medium'>{newsItem.like}</span>
+                    </div>
+                    
+                    <div className='flex items-center gap-1'>
+                      <ClockIcon className='w-5 text-gray-500' />
+                      <span className='font-medium'>{newsItem.time}</span>
+                    </div>
+                    
+                    <div className='flex items-center gap-1'>
+                      <HashtagIcon className='w-5 text-blue-500' />
+                      <span className='font-medium text-blue-500'>{newsItem.by}</span>
+                    </div>
                   </div>
 
-              </div>
-              <div className="flex items-center justify-center px-4 w-full">
-                    <a href={newsItem.url} target="_blank" role={"button"} className="w-full bg-gradient-to-b from-slate-900 to-black shadow-md shadow-black text-center text-slate-100 py-1.5 button-theme">{newsItem.btn}</a>
-                  </div>
-              </div>
+                  {/* Title and Description */}
+                  <h3 className='text-xl font-semibold mb-3 line-clamp-2'>{newsItem.title}</h3>
+                  <p className='text-gray-600 text-sm mb-4 flex-1 line-clamp-3'>
+                    {truncate(newsItem.text, { length: 150 })}
+                  </p>
 
+                  {/* Read More Button */}
+                  <a
+                    href={newsItem.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block w-full bg-gradient-to-b from-slate-900 to-black text-white text-center py-3 rounded-lg hover:from-slate-800 hover:to-gray-900 transition-all transform hover:scale-105 active:scale-95"
+                    aria-label={`Read more about ${newsItem.title}`}
+                  >
+                    {newsItem.btn}
+                  </a>
+                </div>
+              </article>
             </SplideSlide>
-           )
-          })
-  
-        }
-</Splide>
-        </div>
+          ))}
+        </Splide>
       </div>
-    </>
+    </section>
   )
 }

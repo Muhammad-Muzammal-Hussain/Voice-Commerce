@@ -1,0 +1,25 @@
+.sound-animation {
+    display: inline-block;
+  }
+  
+  .sound-animation span {
+    display: inline-block;
+    animation: pulse 1s infinite;
+    animation-fill-mode: both;
+    color: white;
+    font-size: 2em;
+    opacity: 0;
+  }
+  
+  @keyframes pulse {
+    0% {
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  

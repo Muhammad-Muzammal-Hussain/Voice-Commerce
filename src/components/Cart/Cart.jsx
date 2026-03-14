@@ -12,7 +12,7 @@ export default function Cart() {
   const totalAmount=useSelector(selectTotalAmount)
   const cartItems=useSelector(setCartItems)
   useEffect(() => {
-    dispatch(setTotalamount())
+    dispatch(setTotalamount())  
   },[cartItems, dispatch])
     const onCartToggle = () => {
        dispatch(
@@ -54,7 +54,7 @@ export default function Cart() {
             
                 
          
-            })
+            }
           
         </div>
       </div>
