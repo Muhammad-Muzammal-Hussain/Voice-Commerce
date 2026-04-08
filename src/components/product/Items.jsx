@@ -1,11 +1,11 @@
 import React, { memo, useState } from 'react'
 import { StarIcon, ShoppingBagIcon } from "@heroicons/react/24/solid"
 import { useDispatch } from 'react-redux'
-import { setAddItemtoCart, setOpenmyCart } from '../app/CartSlice'
+import { setAddItemtoCart, setOpenmyCart } from '../../app/cartSlice'
 import toast from 'react-hot-toast'
 
-const Items = memo(({ 
-  id, 
+const Items = memo(({
+  id,
   title,
   ifExist,
   text,
@@ -39,10 +39,9 @@ const Items = memo(({
   }
 
   return (
-    <article 
-      className={`rounded-xl ${color} ${shadow} bg-gradient-to-b grid ${
-        ifExist ? 'grid-rows-2 text-center justify-center' : 'flex-wrap'
-      } relative p-4 hover:scale-105 w-full cursor-pointer transition-all duration-700 ease-in-out`}
+    <article
+      className={`rounded-xl ${color} ${shadow} bg-gradient-to-b grid ${ifExist ? 'grid-rows-2 text-center justify-center' : 'flex-wrap'
+        } relative p-4 hover:scale-105 w-full cursor-pointer transition-all duration-700 ease-in-out`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       role="article"
@@ -54,7 +53,7 @@ const Items = memo(({
           {title}
         </h3>
         <p className='text-slate-200 md:text-sm line-clamp-2'>{text}</p>
-        
+
         <div className={`flex gap-4 ${ifExist ? 'justify-center' : 'items-center'} my-2`}>
           <span className='bg-sky-50 rounded-sm item-btn1 px-2 py-1 font-semibold'>
             ${price}
@@ -64,7 +63,7 @@ const Items = memo(({
             <span className='text-white md:text-sm ml-1'>{rating}</span>
           </div>
         </div>
-        
+
         <div className={`flex gap-4 ${ifExist ? 'justify-center' : 'items-center'}`}>
           <button
             onClick={addToCart}
@@ -92,11 +91,9 @@ const Items = memo(({
         <img
           src={img}
           alt={title}
-          className={`w-60 md:w-52 transitions-theme ${
-            isHovered ? 'rotate-[25deg]' : '-rotate-[25deg]'
-          } cursor-pointer object-fill transition-all duration-700 ${
-            imageLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
+          className={`w-60 md:w-52 transitions-theme ${isHovered ? 'rotate-[25deg]' : '-rotate-[25deg]'
+            } cursor-pointer object-fill transition-all duration-700 ${imageLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
           loading="lazy"
           onLoad={() => setImageLoaded(true)}
         />

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import './Header.css'
 import { MagnifyingGlassIcon, ShoppingBagIcon, UserCircleIcon, Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
 import { useDispatch, useSelector } from 'react-redux'
-import { selectTotalQuantity, setOpenmyCart } from '../../app/CartSlice'
+import { selectTotalQuantity, setOpenmyCart } from '../../app/cartSlice'
 import { Link, useLocation } from 'react-router-dom'
 
 export default function Header({ heroapi: { logoimg } }) {
@@ -49,10 +49,10 @@ export default function Header({ heroapi: { logoimg } }) {
         <div className="flex justify-between items-center m-auto nike-container">
           {/* Logo */}
           <Link to='/' className="logo-container">
-            <img 
-              src={logoimg} 
-              className='logo dark' 
-              alt="Nike Logo" 
+            <img
+              src={logoimg}
+              className='logo dark'
+              alt="Nike Logo"
             />
           </Link>
 
@@ -61,8 +61,8 @@ export default function Header({ heroapi: { logoimg } }) {
             <ul className="nav-list">
               {navLinks.map((link) => (
                 <li key={link.path}>
-                  <Link 
-                    to={link.path} 
+                  <Link
+                    to={link.path}
                     className={`nav-link ${location.pathname === link.path ? 'active' : ''}`}
                   >
                     {link.name}
@@ -81,7 +81,7 @@ export default function Header({ heroapi: { logoimg } }) {
                 />
               </Link>
             </li>
-            
+
             <li>
               <Link to='/signup' className="icon-link">
                 <UserCircleIcon
@@ -89,7 +89,7 @@ export default function Header({ heroapi: { logoimg } }) {
                 />
               </Link>
             </li>
-            
+
             <li className='cart-icon-container'>
               <button onClick={onCartToggle} className="cart-button">
                 <ShoppingBagIcon
@@ -105,7 +105,7 @@ export default function Header({ heroapi: { logoimg } }) {
 
             {/* Mobile Menu Toggle */}
             <li className="mobile-menu-toggle">
-              <button 
+              <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="menu-toggle-button"
               >
@@ -124,19 +124,19 @@ export default function Header({ heroapi: { logoimg } }) {
       <div className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}>
         <div className="mobile-menu-header">
           <img src={logoimg} className="mobile-logo" alt="Nike Logo" />
-          <button 
+          <button
             onClick={() => setMobileMenuOpen(false)}
             className="close-menu"
           >
             <XMarkIcon className="icon-style dark" />
           </button>
         </div>
-        
+
         <ul className="mobile-nav-list">
           {navLinks.map((link) => (
             <li key={link.path}>
-              <Link 
-                to={link.path} 
+              <Link
+                to={link.path}
                 className={`mobile-nav-link ${location.pathname === link.path ? 'active' : ''}`}
                 onClick={() => setMobileMenuOpen(false)}
               >
@@ -156,7 +156,7 @@ export default function Header({ heroapi: { logoimg } }) {
 
       {/* Overlay for mobile menu */}
       {mobileMenuOpen && (
-        <div 
+        <div
           className="mobile-overlay"
           onClick={() => setMobileMenuOpen(false)}
         ></div>

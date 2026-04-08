@@ -1,4 +1,6 @@
+# --------------------
 # Logs
+# --------------------
 logs
 *.log
 npm-debug.log*
@@ -7,18 +9,64 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# --------------------
+# Node.js
+# --------------------
+node_modules/
+dist/
+dist-ssr/
 *.local
 
-# Editor directories and files
+# --------------------
+# Environment variables
+# --------------------
+.env
+.env.*
+server/node/.env
+
+# --------------------
+# Python
+# --------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+venv/
+.env.python
+
+# --------------------
+# Python pipeline outputs (generated data)
+# --------------------
+server/python/data_pipeline/processed/*.json
+
+# --------------------
+# Editor / IDE
+# --------------------
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
+.idea/
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# --------------------
+# OS files
+# --------------------
+.DS_Store
+Thumbs.db
+
+# --------------------
+# Build / Cache
+# --------------------
+.cache/
+build/
+coverage/
+
+# --------------------
+# Misc
+# --------------------
+*.tgz
+*.zip
